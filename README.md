@@ -1,5 +1,6 @@
 # Expense chat
 **[Try the live demo](https://tareeq-expenses.streamlit.app)**
+
 A chat app that turns messages and receipt photos, in Arabic or English, into checked expense records.
 When it isn't sure about an amount, it asks. It never guesses.
 
