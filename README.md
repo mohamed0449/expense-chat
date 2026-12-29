@@ -94,6 +94,20 @@ flowchart TD
    stored as `waiting` with an empty amount, and the app asks.
 5. The technician's answer goes to the model together with the open question, and completes that expense.
 
+## Put a demo online
+
+On [Streamlit Community Cloud](https://share.streamlit.io), choose this repository and `chat.py`, and paste this under
+**Advanced settings > Secrets**:
+
+```
+LLM_API_KEY = "your key"
+DEMO_MODE = "1"
+```
+
+`DEMO_MODE` (in `demo.py`) gives every visitor their own expenses, because the app has no login. The files on that
+service are deleted when the app restarts. That is fine for a demo, but not for real receipts: those need a hosted
+database and a login.
+
 ## Never guess an amount
 
 - The model must say if the amount is clear, and copy the characters that show it.

@@ -4,6 +4,7 @@ import logging
 
 import streamlit as st
 
+import demo
 import storage
 from reader import keep_order, process_message
 from texts import ARABIC, ENGLISH, TEXTS
@@ -78,6 +79,7 @@ def chat() -> None:
 
 
 st.title(say["title"])
+demo.start_page()
 st.write(say["intro"])
 if not technician:
     st.info(say["name_first"])

@@ -5,10 +5,12 @@ import logging
 import pandas as pd
 import streamlit as st
 
+import demo
 import storage
 
 st.set_page_config(page_title="Saved expenses", page_icon="📋", layout="wide")
 st.title("Saved expenses")
+demo.start_page()
 
 try:
     expenses = pd.DataFrame(storage.all_expenses())

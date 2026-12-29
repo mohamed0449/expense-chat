@@ -13,6 +13,8 @@ from contextlib import contextmanager
 from datetime import datetime
 from pathlib import Path
 
+import demo
+
 DATA = Path(__file__).parent / "data"
 
 TABLES = """
@@ -43,11 +45,16 @@ CREATE TABLE IF NOT EXISTS expenses (
 """
 
 
+def data_folder() -> Path:
+    return demo.folder_for_visitor(DATA)
+
+
 @contextmanager
 def database():
     """Open the database. Everything inside one `with` block is stored together, or not at all."""
-    DATA.mkdir(exist_ok=True)
-    db = sqlite3.connect(DATA / "expenses.db", timeout=10)
+    folder = data_folder()
+    folder.mkdir(parents=True, exist_ok=True)
+    db = sqlite3.connect(folder / "expenses.db", timeout=10)
     db.row_factory = sqlite3.Row
     try:
         db.executescript(TABLES)
@@ -65,7 +72,7 @@ def to_dict(row: sqlite3.Row) -> dict:
 
 def add_message(technician: str, text: str, files: list[tuple[str, bytes]]) -> int:
     """Keep a message and its photos, given as (file name, content). Returns the id of the message."""
-    folder = DATA / "photos"
+    folder = data_folder() / "photos"
     folder.mkdir(parents=True, exist_ok=True)
     photos = []
     for name, content in files:
@@ -81,7 +88,7 @@ def add_message(technician: str, text: str, files: list[tuple[str, bytes]]) -> i
 
 
 def photo_path(photo: str) -> Path:
-    return DATA / "photos" / photo
+    return data_folder() / "photos" / photo
 
 
 def get_message(message_id: int) -> dict:
